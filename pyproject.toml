@@ -1,0 +1,170 @@
+[project]
+name = "mayan-edms"
+version = "4.9.1"
+description = "Electronic Document Management System"
+authors = [
+  { name = "Roberto Rosario", email = "roberto.rosario@mayan-edms.com" },
+]
+license = "GPL-2.0-only"
+readme = "README.md"
+keywords = ["document", "management", "Django", "OCR", "PDF"]
+requires-python = ">=3.10"
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Web Environment",
+  "Framework :: Django",
+  "Intended Audience :: Education",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Natural Language :: English",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
+  "Topic :: Communications :: File Sharing",
+]
+dependencies = [
+  "CairoSVG==2.7.1",
+  "Markdown==3.7",
+  "Pillow==11.0.0",
+  "PyYAML==6.0.2",
+  "Whoosh==2.7.4",
+  "bleach==6.2.0",
+  "boto3==1.35.85",
+  "celery==5.4.0",
+  "dateparser==1.2.0",
+  "django-activity-stream==2.0.0",
+  "django-auth-ldap==5.1.0",
+  "django-celery-beat==2.7.0",
+  "django-cors-headers==4.6.0",
+  "django-formtools==2.3",
+  "django-mathfilters==1.0.0",
+  "django-model-utils==5.0.0",
+  "django-mptt==0.16.0",
+  "django-qsstats-magic==1.1.0",
+  "django-solo==2.4.0",
+  "django-storages==1.14.4",
+  "django-stronghold==0.4.0",
+  "django-widget-tweaks==1.5.0",
+  "django==4.2.18",
+  "djangorestframework-recursive==0.1.2",
+  "djangorestframework==3.15.2",
+  "drf-yasg==1.21.8",
+  "elasticsearch-dsl==7.4.1",
+  "elasticsearch==7.17.12",
+  "extract-msg==0.52.0",
+  "flex==6.14.1",
+  "furl==2.1.3",
+  "fusepy==3.0.1",
+  "gevent==24.11.1",
+  "google-cloud-storage==2.19.0",
+  "graphviz==0.20.3",
+  "greenlet==3.1.1",
+  "gunicorn==23.0.0",
+  "importlib-metadata==8.5.0",
+  "jsonschema==4.23.0",
+  "markdown==3.7",
+  "mozilla-django-oidc==4.0.1",
+  "nh3==0.2.18",
+  "node-semver==0.9.0",
+  "ollama==0.4.4",
+  "pycountry==24.6.1",
+  "pycryptodome==3.21.0",
+  "pyotp==2.9.0",
+  "pypdf==5.1.0",
+  "python-dateutil==2.9.0.post0",
+  "python_gnupg==0.5.3",
+  "pytz==2024.2",
+  "qrcode==8.0",
+  "requests==2.32.3",
+  "sentry-sdk==2.19.2",
+  "setuptools==75.6.0",
+  "sh==2.1.0",
+  "swagger-spec-validator==3.0.4",
+  "whitenoise==6.8.2",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg>=3.2.9", "psycopg-binary>=3.2.9"]
+
+[project.urls]
+Homepage = "https://www.mayan-edms.com"
+Documentation = "https://docs.mayan-edms.com/"
+Repository = "https://github.com/trivision-ltd/mayan-edms"
+Changelog = "https://github.com/trivision-ltd/mayan-edms/blob/main/HISTORY.rst"
+"Bug Tracker" = "https://github.com/trivision-ltd/mayan-edms/issues"
+Support = "https://www.mayan-edms.com/support/"
+
+[project.scripts]
+mayan-edms = "mayan.cli:main"
+
+[dependency-groups]
+build = ["packaging==24.2", "twine==6.0.1", "wheel==0.45.1"]
+dev = [
+  "django-debug-toolbar==4.4.6",
+  "django-extensions==3.2.3",
+  "django-silk==5.3.2",
+  "ipython==8.31.0",
+  "readme==0.7.1",
+  "safety==3.2.13",
+]
+documentation = [
+  "Sphinx==8.1.3",
+  "jinja2==3.1.4",
+  "sphinx-sitemap==2.6.0",
+  "sphinx_rtd_theme==3.0.2",
+  "sphinxcontrib-spelling==8.0.1",
+  "wheel==0.45.1",
+]
+testing = [
+  "coverage==7.6.9",
+  "coveralls==4.0.1",
+  "django-test-migrations==1.4.0",
+  "psutil==6.0.0",
+  "selenium==3.141.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.9,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "mayan"
+module-root = ""
+wheel-exclude = [
+  "*.po",
+  "*/node_modules/*",
+  "*/tests/*",
+  "mayan/settings/local.py",
+]
+
+
+[tool.ruff]
+extend-exclude = ["static", "templates"]
+
+[tool.ruff.lint]
+ignore = [
+  "E501", # Line too long
+  "N801", # Invalid class name
+  "N802", # Invalid function name
+  "N804", # Invalid first argument name for class method
+  "N805", # Invalid first argument name for method
+  "N806", # Function name should be lowercase
+]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.coverage.run]
+omit = [
+  "mayan/bin/mayan-edms.py",
+  "mayan/wsgi.py",
+  "mayan/settings/*",
+  "tests.py",
+  "mayan/apps/*/tests/*",
+  "*migrations*",
+]
+source = ["mayan"]

@@ -1,0 +1,16 @@
+mayan/media
+db.sqlite*
+docker/Makefile
+docker/docker-compose.yml
+docker/Dockerfile
+.devcontainer
+.dockerignore
+.git
+.github
+.gitignore
+.ruff_cache
+.venv
+AGENTS.md
+dash
+dist
+docs

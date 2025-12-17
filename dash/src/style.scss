@@ -1,0 +1,14 @@
+// Import all of Bootstrap's CSS
+@import "bootstrap/dist/css/bootstrap.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+.folder-item,
+.file-item {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.folder-item:hover,
+.file-item:hover {
+    background-color: #f8f9fa;
+}
